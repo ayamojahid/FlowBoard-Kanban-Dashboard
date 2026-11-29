@@ -17,10 +17,9 @@ export async function getCardsWithAxios() {
         return response.data;
 }
 
+// filter
 export async function getFilteredCards(filters) {
-        const response = await api.get("/cards", {
-            params: filters
-        });
+        const response = await api.get("/cards", { params: filters  });
         return response.data;
 }
 
@@ -50,4 +49,10 @@ export async function deleteCard(id) {
 export async function AffichageAvecAI(elementCard) {
     const response = await api.post("/ai/cards", elementCard);
     return response.data
+}
+
+
+export async function sendInfo(cardData) {
+return await api.post("/cards" , cardData);
+    return response.data;
 }

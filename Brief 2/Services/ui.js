@@ -29,10 +29,6 @@ export function CounterCards(cards) {
 
 export function AfficherCards(cards) {
 
-
- 
-
-    
     todoList.innerHTML = "";
     progressList.innerHTML = "";
     doneList.innerHTML = "";
@@ -41,7 +37,7 @@ export function AfficherCards(cards) {
 
         if (opt.status === "todo") {
             AfficherTaskCard(todoList, opt);
-            
+
         }
 
         if (opt.status === "in-progress") {
@@ -53,18 +49,20 @@ export function AfficherCards(cards) {
         }
     });
 
-    
+
 }
 
-    const div = document.createElement("div");
+const div = document.createElement("div");
 
+
+// fonction afficher 
 function AfficherTaskCard(ListType, opt) {
 
     const div = document.createElement("div");
 
     const titleCard = document.createElement("h2");
 
- 
+
 
     div.className = "bg-white p-4 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition";
 
@@ -108,56 +106,58 @@ function AfficherTaskCard(ListType, opt) {
     const btnModifier = document.createElement("button");
     btnModifier.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Modifier';
     btnModifier.className = "block bg-slate-700 text-white px-3 py-1 rounded-lg mt-4 cursor-pointer";
-    btnModifier.dataset.id=opt.id;
-    
+    btnModifier.dataset.id = opt.id;
+
 
     btnModifier.classList.add("btnEditData")
 
-      const btnSupprimer = document.createElement("button");
-      
-      btnSupprimer.innerHTML='<i class="fa-solid fa-trash-can"></i>Supprimer'
-      btnSupprimer.className="btnSupprimer block bg-red-700 text-white px-3 py-1 rounded-lg mt-4 cursor-pointer"
-      btnSupprimer.dataset.id=opt.id;
+    const btnSupprimer = document.createElement("button");
+
+    btnSupprimer.innerHTML = '<i class="fa-solid fa-trash-can"></i>Supprimer'
+    btnSupprimer.className = "btnSupprimer block bg-red-700 text-white px-3 py-1 rounded-lg mt-4 cursor-pointer"
+    btnSupprimer.dataset.id = opt.id;
 
 
-    div.append(btnModifier , btnSupprimer);
-    
+    div.append(btnModifier, btnSupprimer);
+
     ListType.appendChild(div);
 
-    const divBtnPrecNext =document.createElement('div');
-    divBtnPrecNext.classList=" flex mt-3 justify-between "
+    const divBtnPrecNext = document.createElement('div');
+    divBtnPrecNext.classList = " flex mt-3 justify-between "
 
- const btnPrecedent = document.createElement("button");
-btnPrecedent.className = "btnPrecedent bg-blue-50 hover:bg-blue-100 text-blue-700 p-2 rounded-lg transition";
-btnPrecedent.innerHTML = '<i class="fa-solid fa-circle-arrow-left text-slate-600"></i>';
-btnPrecedent.dataset.id = opt.id;
+    const btnPrecedent = document.createElement("button");
+    btnPrecedent.className = "btnPrecedent bg-blue-50 hover:bg-blue-100 text-blue-700 p-2 rounded-lg transition";
+    btnPrecedent.innerHTML = '<i class="fa-solid fa-circle-arrow-left text-slate-600"></i>';
+    btnPrecedent.dataset.id = opt.id;
 
 
     const btnNext = document.createElement("button");
     btnNext.className = "btnNext bg-blue-50 hover:bg-blue-100 text-blue-700 p-2 rounded-lg transition";
     btnNext.innerHTML = '<i class="fa-solid fa-circle-arrow-right  text-slate-600"></i>';
-btnNext.dataset.id = opt.id;
-    
+    btnNext.dataset.id = opt.id;
 
-    if(opt.status == "todo") {
+
+    if (opt.status == "todo") {
         divBtnPrecNext.append(btnNext)
-         div.appendChild(divBtnPrecNext);
+        div.appendChild(divBtnPrecNext);
     }
     else if (opt.status === "in-progress") {
-        divBtnPrecNext.append(btnPrecedent , btnNext)
-    div.append(divBtnPrecNext);
-} 
-else if (opt.status === "done") {
+        divBtnPrecNext.append(btnPrecedent, btnNext)
+        div.append(divBtnPrecNext);
+    }
+    else if (opt.status === "done") {
         divBtnPrecNext.append(btnPrecedent)
 
-    div.appendChild(divBtnPrecNext);
-}
+        div.appendChild(divBtnPrecNext);
+    }
 
 }
+
+
 
 
 const cardModal = document.getElementById("cardModal");
-
+// fonction d'affcihage de modal modal
 export function Model() {
 
     const BoutonAjoutCard = document.getElementById("Bouton-Ajout-Card");
@@ -262,12 +262,12 @@ export function ValidationForm() {
         };
         return newCard;
     }
-    
+
 }
 
+// session storage 
 
-
-export function sessionS() {
+export function sessionSet() {
 
     titleInput.addEventListener("input", () => {
         sessionStorage.setItem("title", titleInput.value);

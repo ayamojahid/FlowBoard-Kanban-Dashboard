@@ -61,6 +61,7 @@
     <main>
 
 <!-- section GESTion ds erreurs et de loading page -->
+
         <section>
          
         <div id="loadingDiv" hidden class="flex flex-col items-center justify-center py-10">
@@ -233,7 +234,7 @@
                             Titre *
                         </label>
                         <input type="text" id="title" name="title" placeholder="Ex: Apprendre JavaScript" 
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none ">
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none required:">
                             <small id="mesageErrorTitle" class="text-red-500 " ></small>
                     </div>
 
@@ -254,7 +255,7 @@
                         </label>
                         <input type="text" id="assignee" name="assignee" placeholder="Nom du responsable"  
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none ">
-                            <small id="mesageErrorAssigne" class="text-red-500 " ></small>
+                            <small id="mesageErrorAssigne" class="text-red-500 required " ></small>
 
                     </div>
 

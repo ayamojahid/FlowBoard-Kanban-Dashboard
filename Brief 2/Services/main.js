@@ -8,7 +8,8 @@ import {
     miseAjourStatus,
     modifierCard,
     deleteCard,
-    AffichageAvecAI
+    AffichageAvecAI,
+    sendInfo
 } from "./api.js";
 
 import {
@@ -16,7 +17,7 @@ import {
     AfficherCards,
     Model,
     ValidationForm,
-    sessionS,
+    sessionSet,
     getSession
 } from "./ui.js";
 
@@ -71,14 +72,14 @@ retry.addEventListener("click", () => {
 
 
 Model();
-sessionS();
-getSession()
+sessionSet();
+getSession();
 
 
-ValidationForm();
 
 
-function Filter() {
+
+async function Filter() {
 
     const priority = document.getElementById("prioriteS");
     const member = document.getElementById("MemberS");
@@ -106,25 +107,38 @@ function Filter() {
       
     }
 
-    getFilteredCards(filters)
-        .then(data => {
+try{
+const data = await getFilteredCards(filters);
+    cards = data;
 
-            cards = data;
+    CounterCards(cards);
+    AfficherCards(cards);
+    emptyMessage.hidden = data.length !== 0;
+}
+catch{
+ console.log("erreur de filte est ");
+}
+    
 
-            CounterCards(cards);
-            AfficherCards(cards);
+    // getFilteredCards(filters)
+    //     .then(data => {
 
-            emptyMessage.hidden = data.length !== 0;
+    //         cards = data;
 
-        })
-        .catch(error => {
-            console.error("erreur de filte est ", error);
-        });
+    //         CounterCards(cards);
+    //         AfficherCards(cards);
+
+    //         emptyMessage.hidden = data.length !== 0;
+
+    //     })
+    //     .catch(error => {
+    //         console.log("erreur de filte est ", error);
+    //     });
 }
 
 
 
-cardForm.addEventListener("submit", (e) => {
+cardForm.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
@@ -132,7 +146,13 @@ cardForm.addEventListener("submit", (e) => {
 
     if (newCard) {
        
-        cards.push(newCard)
+
+        const info = await sendInfo(newCard);
+
+        // console.log(info.data)
+        cards.push(info.data);
+// console.log(cards)
+
         // console.log("imcard" , cards)
       
               // console.log( "type de tags" , typeof(newCard.tags));
@@ -204,7 +224,7 @@ const sectionTodo = document.querySelector("#section-todo");
         // const {data} = await getelement(id);
 
         const card = response.data;
-        console.log("geele" + getelement(id))
+        // console.log("geele" + getelement(id))
        cardId = btn.dataset.id;
       
         
