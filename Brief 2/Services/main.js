@@ -1,5 +1,5 @@
 
-console.log("main.js est travaille");
+console.log("main work");
 
 import {
     getCardsWithAxios,
@@ -63,6 +63,8 @@ async function featchingCard() {
     }
 
 }
+
+featchingCard();
 
 
 retry.addEventListener("click", () => {
@@ -170,7 +172,7 @@ cardForm.addEventListener("submit", async (e) => {
       });
               cardForm.reset();
               cardModal.close();
-              
+              sessionStorage.clear();
         
     }
 });
@@ -200,8 +202,6 @@ function SearchCard() {
 
 SearchCard();
 
-
-featchingCard();
 
 
 const BtnAddCard = document.querySelector("#Btn-AddCard");
